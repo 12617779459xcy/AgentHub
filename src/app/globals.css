@@ -46,75 +46,82 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --shadow-soft: var(--shadow-soft);
+  --shadow-soft-lg: var(--shadow-soft-lg);
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --background: oklch(0.984 0.006 240); /* 暖白偏一丝冷蓝 —— Notion 风的安静底色 */
+  --foreground: oklch(0.21 0.012 250); /* 暖中性深灰，不用纯黑 */
+  --card: oklch(1 0 0); /* 纯白卡片，靠投影从底色浮起 */
+  --card-foreground: oklch(0.21 0.012 250);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.591 0.222 263.57); /* 字节蓝 #3370FF */
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.652 0.232 30.51); /* 火山红 #FE3B25 */
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.591 0.222 263.57);
-  --chart-1: oklch(0.591 0.222 263.57);
+  --popover-foreground: oklch(0.21 0.012 250);
+  --primary: oklch(0.62 0.16 256); /* 柔和淡蓝 */
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.955 0.012 240);
+  --secondary-foreground: oklch(0.28 0.014 250);
+  --muted: oklch(0.955 0.012 240);
+  --muted-foreground: oklch(0.53 0.018 250);
+  --accent: oklch(0.93 0.022 248); /* 淡蓝 hover/选中底 */
+  --accent-foreground: oklch(0.32 0.05 256);
+  --destructive: oklch(0.637 0.21 25); /* 柔化的红 */
+  --border: oklch(0.92 0.012 240); /* 极淡，仅在必要处用 */
+  --input: oklch(0.9 0.014 240);
+  --ring: oklch(0.62 0.16 256);
+  --chart-1: oklch(0.62 0.16 256);
   --chart-2: oklch(0.652 0.232 30.51);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.591 0.222 263.57);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.591 0.222 263.57);
+  --radius: 0.875rem; /* 放大圆角 —— Notion 柔和卡片的关键 */
+  --sidebar: oklch(0.964 0.012 242); /* 比主区稍深的暖灰蓝，靠色差分区不靠边框 */
+  --sidebar-foreground: oklch(0.21 0.012 250);
+  --sidebar-primary: oklch(0.62 0.16 256);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.93 0.022 248);
+  --sidebar-accent-foreground: oklch(0.32 0.05 256);
+  --sidebar-border: oklch(0.92 0.012 240);
+  --sidebar-ring: oklch(0.62 0.16 256);
+  /* 柔和多层投影 —— 卡片靠它从底色「浮」起来，不靠描边 */
+  --shadow-soft: 0 1px 2px -1px oklch(0.55 0.05 256 / 0.08), 0 2px 8px -2px oklch(0.55 0.05 256 / 0.08);
+  --shadow-soft-lg: 0 2px 4px -2px oklch(0.55 0.05 256 / 0.1), 0 8px 24px -6px oklch(0.55 0.05 256 / 0.12);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.65 0.2 263.57); /* dark mode 略提亮的字节蓝 */
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.7 0.215 30.51);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.65 0.2 263.57);
-  --chart-1: oklch(0.65 0.2 263.57);
+  --background: oklch(0.185 0.008 250); /* 暖中性深灰，微冷 */
+  --foreground: oklch(0.96 0.004 250);
+  --card: oklch(0.225 0.009 250); /* 比底色亮一档，靠明度递进分层 */
+  --card-foreground: oklch(0.96 0.004 250);
+  --popover: oklch(0.235 0.009 250);
+  --popover-foreground: oklch(0.96 0.004 250);
+  --primary: oklch(0.68 0.15 256); /* 提亮的柔和淡蓝 */
+  --primary-foreground: oklch(0.16 0.01 250);
+  --secondary: oklch(0.285 0.01 250);
+  --secondary-foreground: oklch(0.96 0.004 250);
+  --muted: oklch(0.285 0.01 250);
+  --muted-foreground: oklch(0.69 0.012 250);
+  --accent: oklch(0.32 0.03 256);
+  --accent-foreground: oklch(0.92 0.03 256);
+  --destructive: oklch(0.7 0.19 25);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.68 0.15 256);
+  --chart-1: oklch(0.68 0.15 256);
   --chart-2: oklch(0.7 0.215 30.51);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.65 0.2 263.57);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.65 0.2 263.57);
+  --sidebar: oklch(0.16 0.008 250); /* 比主区更深，分区 */
+  --sidebar-foreground: oklch(0.96 0.004 250);
+  --sidebar-primary: oklch(0.68 0.15 256);
+  --sidebar-primary-foreground: oklch(0.16 0.01 250);
+  --sidebar-accent: oklch(0.32 0.03 256);
+  --sidebar-accent-foreground: oklch(0.92 0.03 256);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.68 0.15 256);
+  --shadow-soft: 0 1px 2px -1px oklch(0 0 0 / 0.4), 0 2px 8px -2px oklch(0 0 0 / 0.4);
+  --shadow-soft-lg: 0 2px 4px -2px oklch(0 0 0 / 0.5), 0 8px 24px -6px oklch(0 0 0 / 0.55);
 }
 
 @layer base {
@@ -196,5 +203,51 @@
 @media (prefers-reduced-motion: reduce) {
   .theme-toggle-icon {
     animation: none;
+  }
+}
+
+/* ── 通用微交互（简约克制，避免廉价感） ──────────────────────────
+   全部走 transition / keyframe，统一在 prefers-reduced-motion 下降级。 */
+
+/* 新消息 / 卡片入场：淡入 + 从下方 6px 滑入 */
+@keyframes enter-fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-enter-fade-up {
+  animation: enter-fade-up 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 列表项 / 卡片 hover：轻微浮起 + 阴影加深，press 回落。
+   只在指针设备上启用 hover 位移，触屏不抢手感。 */
+.hover-lift {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease;
+}
+
+@media (hover: hover) {
+  .hover-lift:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px -10px color-mix(in oklch, var(--primary) 45%, transparent);
+  }
+}
+
+.hover-lift:active {
+  transform: translateY(0);
+  transition-duration: 80ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter-fade-up,
+  .hover-lift {
+    animation: none;
+    transition-property: background-color, box-shadow;
+  }
+  .hover-lift:hover,
+  .hover-lift:active {
+    transform: none;
   }
 }

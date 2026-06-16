@@ -160,7 +160,7 @@ function MessageItemImpl({ message }: { message: MessageRow }) {
       data-role={message.role}
       data-status={message.status}
       className={cn(
-        'group flex items-start gap-3 rounded-lg animate-in fade-in slide-in-from-bottom-1',
+        'group flex items-start gap-3 animate-in fade-in slide-in-from-bottom-1',
         isUser && 'flex-row-reverse',
       )}
     >
@@ -224,10 +224,12 @@ function MessageItemImpl({ message }: { message: MessageRow }) {
           data-selection-target="message"
           data-selection-label={isUser ? '我的消息' : `${name} 的消息`}
           className={cn(
-            'min-w-0 rounded-lg border bg-card px-3 py-2',
-            isUser && 'bg-primary/5 border-primary/20',
-            message.status === 'error' && 'border-red-300 bg-red-50/40 dark:border-red-900/50 dark:bg-red-950/20',
-            message.status === 'aborted' && 'border-zinc-300 bg-zinc-50/60 dark:border-zinc-700 dark:bg-zinc-900/40',
+            'min-w-0 rounded-2xl px-4 py-3',
+            isUser
+              ? 'bg-primary/10 text-foreground'
+              : 'bg-card shadow-soft',
+            message.status === 'error' && 'bg-red-50/60 text-foreground dark:bg-red-950/30',
+            message.status === 'aborted' && 'bg-muted/60',
             editing && 'w-full max-w-xl',
             isHighlighted && 'message-glow',
           )}

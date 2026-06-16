@@ -142,7 +142,7 @@ export function MessageList({ conversationId }: { conversationId: string }) {
 
   return (
     <ScrollArea className="min-h-0 flex-1" viewportRef={viewportRef}>
-      <div className="space-y-4 p-4">
+      <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6 lg:px-6">
         {messages.map((m) => (
           <MessageItem key={m.id} message={m} />
         ))}

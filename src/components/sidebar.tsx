@@ -146,7 +146,7 @@ export function Sidebar() {
       )}
       <aside
         className={cn(
-          'flex shrink-0 flex-col overflow-hidden border-r bg-card transition-[width,transform] duration-200',
+          'flex shrink-0 flex-col overflow-hidden bg-sidebar transition-[width,transform] duration-200',
           collapsed ? 'w-14' : 'w-72',
           // 移动端：固定定位抽屉，默认 -translate-x-full 隐藏；打开时滑入
           'max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-40 max-md:w-72',
@@ -156,7 +156,7 @@ export function Sidebar() {
       {/* Header */}
       <div
         className={cn(
-          'flex shrink-0 items-center border-b',
+          'flex shrink-0 items-center',
           collapsed ? 'flex-col gap-1 px-1 py-2' : 'justify-between px-4 py-3',
         )}
       >
@@ -195,7 +195,7 @@ export function Sidebar() {
       {/* Tab 切换（两排垂直排列）*/}
       <div
         className={cn(
-          'shrink-0 border-b',
+          'shrink-0',
           collapsed ? 'flex flex-col items-center gap-1 px-1 py-2' : 'flex flex-col gap-1 px-3 py-2',
         )}
       >
@@ -249,8 +249,8 @@ export function Sidebar() {
               </Button>
             ) : (
               <Button
-                className="w-full justify-start gap-2"
-                variant="outline"
+                className="w-full justify-start gap-2 rounded-xl"
+                variant="secondary"
                 onClick={() => setDialogOpen(true)}
               >
                 <Plus className="size-4" />
@@ -429,8 +429,8 @@ function CollapsedItem({
       onClick={onActivate}
       title={conv.title}
       className={cn(
-        'relative flex w-full justify-center rounded-md p-1.5 transition hover:bg-accent',
-        isActive && 'bg-accent ring-2 ring-primary/50',
+        'relative flex w-full justify-center rounded-xl p-1.5 transition-all duration-200 hover:bg-accent/50',
+        isActive && 'bg-accent shadow-soft',
       )}
     >
       {firstAgent ? (
@@ -482,9 +482,11 @@ function ConversationItem({
   return (
     <div
       className={cn(
-        'group flex w-full items-center gap-3 rounded-md px-2 py-2 transition hover:bg-accent',
-        isActive && 'bg-accent',
-        isPinned && 'bg-amber-50/40 dark:bg-amber-950/10',
+        'group flex w-full items-center gap-3 rounded-xl px-2.5 py-2 transition-all duration-200 ease-out',
+        isActive
+          ? 'bg-accent shadow-soft'
+          : 'hover:bg-accent/50',
+        isPinned && !isActive && 'bg-amber-50/50 dark:bg-amber-950/15',
       )}
     >
       <button
@@ -643,8 +645,8 @@ function TabButton({
         onClick={onClick}
         title={label}
         className={cn(
-          'flex size-9 items-center justify-center rounded-md transition',
-          active ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-accent',
+          'flex size-9 items-center justify-center rounded-xl transition-all duration-200',
+          active ? 'bg-accent text-accent-foreground shadow-soft' : 'text-muted-foreground hover:bg-accent/50',
         )}
       >
         {icon}
@@ -656,10 +658,10 @@ function TabButton({
       type="button"
       onClick={onClick}
       className={cn(
-        'flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-xs font-medium transition',
+        'flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-xs font-medium transition-all duration-200',
         active
-          ? 'bg-primary text-primary-foreground'
-          : 'text-muted-foreground hover:bg-accent hover:text-foreground',
+          ? 'bg-accent text-accent-foreground shadow-soft'
+          : 'text-muted-foreground hover:bg-accent/50 hover:text-foreground',
       )}
     >
       {icon}

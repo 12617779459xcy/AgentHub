@@ -92,8 +92,8 @@ export function ChatPanel() {
     return (
       <main className="flex min-w-0 flex-1 items-center justify-center bg-background">
         <div className="flex max-w-sm flex-col items-center gap-4 px-6 text-center">
-          <div className="flex size-16 items-center justify-center rounded-2xl bg-muted">
-            <MessagesSquare className="size-7 text-muted-foreground" />
+          <div className="flex size-16 items-center justify-center rounded-2xl bg-card shadow-soft">
+            <MessagesSquare className="size-7 text-primary/70" />
           </div>
           <div className="space-y-1.5">
             <h2 className="text-lg font-semibold">开始你的多 Agent 协作</h2>
@@ -110,7 +110,7 @@ export function ChatPanel() {
 
   return (
     <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-background">
-      <header className="flex shrink-0 items-center gap-3 overflow-hidden border-b px-3 py-2">
+      <header className="flex shrink-0 items-center gap-3 overflow-hidden px-4 py-2.5">
         <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
           {/* 移动端汉堡按钮：打开 sidebar 抽屉 */}
           <Button
@@ -142,7 +142,7 @@ export function ChatPanel() {
           </div>
         </div>
         <div className="flex min-w-0 max-w-[65%] shrink-0 items-center gap-1 overflow-x-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {/* 右侧面板切换（文件树 / 产物预览，互斥）。点同一个再关掉。 */}
+          {/* 视图组：右侧面板与会话内容视图（文件树 / 产物预览，互斥）。点同一个再关掉。 */}
           <Button
             size="icon-sm"
             variant={fileExplorerOpen ? 'default' : 'ghost'}
@@ -168,6 +168,11 @@ export function ChatPanel() {
             <FolderOpen className="size-4" />
           </Button>
           <ConversationOutline conversationId={conv.id} />
+
+          {/* 分隔：视图组 | 会话组 */}
+          <span className="mx-1 h-5 w-px shrink-0 bg-border" aria-hidden />
+
+          {/* 会话组：参与者与运行状态 */}
           <Button
             size="icon-sm"
             variant="ghost"
@@ -188,7 +193,7 @@ export function ChatPanel() {
 
       {/* Tab bar：仅在有打开的文件 / diff 时显示（避免单 chat tab 时浪费空间） */}
       {openFiles.length > 0 && (
-        <div className="flex shrink-0 items-center gap-1 overflow-x-auto border-b bg-card/50 px-2 py-1 text-xs">
+        <div className="flex shrink-0 items-center gap-1 overflow-x-auto px-3 py-1.5 text-xs lg:px-6">
           <TabButton
             label="对话"
             active={activeTab === 'chat'}
@@ -203,7 +208,7 @@ export function ChatPanel() {
                   key={tabId}
                   label={`diff: ${name}`}
                   tooltip={pw?.path}
-                  icon={<FilePenLine className="size-3 text-[#3370FF]" />}
+                  icon={<FilePenLine className="size-3 text-primary" />}
                   active={activeTab === tabId}
                   onClick={() => setActiveTab(conv.id, tabId)}
                   onClose={() => closeFile(conv.id, tabId)}
@@ -324,7 +329,7 @@ function TabButton({
         'group flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1 transition',
         active
           ? highlight
-            ? 'border-[#3370FF]/40 bg-[#3370FF]/5 text-foreground shadow-sm'
+            ? 'border-primary/40 bg-primary/5 text-foreground shadow-sm'
             : 'border-primary/30 bg-background shadow-sm'
           : 'border-transparent text-muted-foreground hover:bg-accent hover:text-foreground',
       )}

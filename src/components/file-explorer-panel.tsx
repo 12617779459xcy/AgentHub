@@ -135,9 +135,8 @@ export function FileExplorerPanel() {
   if (!open || !conv) return null
 
   return (
-    <aside className="flex w-80 min-w-[260px] shrink-0 flex-col border-l bg-card max-md:fixed max-md:inset-0 max-md:z-40 max-md:w-full max-md:min-w-0">
-      <header className="flex shrink-0 items-center justify-between border-b px-3 py-2">
-        <div className="flex min-w-0 items-center gap-1.5">
+    <aside className="flex w-80 min-w-[260px] shrink-0 flex-col bg-card shadow-[var(--shadow-soft-lg)] max-md:fixed max-md:inset-0 max-md:z-40 max-md:w-full max-md:min-w-0">
+      <header className="flex shrink-0 items-center justify-between px-3 py-2.5">        <div className="flex min-w-0 items-center gap-1.5">
           <Folder className="size-4 shrink-0 text-muted-foreground" />
           <span className="truncate text-sm font-medium">文件</span>
           <span className="truncate font-mono text-[10px] text-muted-foreground" title={conv.workspaceBoundPath ?? ''}>

@@ -772,7 +772,8 @@ export function MessageInput({ conversationId }: { conversationId: string }) {
   }
 
   return (
-    <div className="relative shrink-0 border-t bg-background p-3">
+    <div className="shrink-0 bg-background px-3 pb-4 pt-2 lg:px-6">
+      <div className="relative mx-auto w-full max-w-3xl">
       {/* 引用预览 */}
       {replyMessage && (
         <div className="mb-2">
@@ -786,10 +787,10 @@ export function MessageInput({ conversationId }: { conversationId: string }) {
 
       {/* 选区改写引用块 */}
       {pendingQuote && (
-        <div className="mb-2 flex items-start gap-2 rounded-md border border-[#3370FF]/30 bg-[#3370FF]/5 px-2 py-1.5 text-xs">
-          <Sparkles className="mt-0.5 size-3 shrink-0 text-[#3370FF]" />
+        <div className="mb-2 flex items-start gap-2 rounded-md border border-primary/30 bg-primary/5 px-2 py-1.5 text-xs">
+          <Sparkles className="mt-0.5 size-3 shrink-0 text-primary" />
           <div className="min-w-0 flex-1">
-            <div className="font-medium text-[#3370FF]">
+            <div className="font-medium text-primary">
               {pendingQuote.kind === 'ask' ? '提问' : '改写'} · {pendingQuote.sourceLabel}
             </div>
             <pre className="mt-0.5 line-clamp-3 whitespace-pre-wrap break-words font-mono text-[10px] text-muted-foreground">
@@ -941,7 +942,7 @@ export function MessageInput({ conversationId }: { conversationId: string }) {
         </div>
       )}
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-end gap-1.5 rounded-2xl bg-card p-1.5 shadow-soft transition-shadow focus-within:shadow-soft-lg">
         <Textarea
           ref={textareaRef}
           data-testid="composer-input"
@@ -958,7 +959,7 @@ export function MessageInput({ conversationId }: { conversationId: string }) {
                   ? '输入消息，@ 指定 Agent，Enter 发送，Shift+Enter 换行'
                   : '输入消息，Enter 发送，Shift+Enter 换行'
           }
-          className="min-h-[44px] max-h-40 resize-none"
+          className="min-h-[44px] max-h-40 resize-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent"
           disabled={composerLocked}
         />
 
@@ -1018,6 +1019,7 @@ export function MessageInput({ conversationId }: { conversationId: string }) {
             variant="destructive"
             title="中止全部"
             data-testid="composer-abort"
+            className="rounded-xl"
           >
             <Square className="size-4 fill-current" />
           </Button>
@@ -1028,10 +1030,12 @@ export function MessageInput({ conversationId }: { conversationId: string }) {
             size="icon"
             title="发送 (Enter)"
             data-testid="composer-send"
+            className="rounded-xl"
           >
             <Send className="size-4" />
           </Button>
         )}
+      </div>
       </div>
     </div>
   )
