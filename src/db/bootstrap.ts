@@ -158,6 +158,7 @@ const DDL: string[] = [
     openai_api_key TEXT,
     deepseek_api_key TEXT,
     ark_api_key TEXT,
+    zhipu_api_key TEXT,
     companion_mode TEXT NOT NULL DEFAULT 'off',
     mobile_device_token TEXT,
     deployment_publish_enabled INTEGER NOT NULL DEFAULT 0,
@@ -177,6 +178,7 @@ function ensureSchema(sqlite: Database.Database): void {
   safeAlter(sqlite, `ALTER TABLE app_settings ADD COLUMN deployment_publish_enabled INTEGER NOT NULL DEFAULT 0`)
   safeAlter(sqlite, `ALTER TABLE app_settings ADD COLUMN deployment_publish_dir TEXT`)
   safeAlter(sqlite, `ALTER TABLE app_settings ADD COLUMN deployment_public_base_url TEXT`)
+  safeAlter(sqlite, `ALTER TABLE app_settings ADD COLUMN zhipu_api_key TEXT`)
 }
 
 function safeAlter(sqlite: Database.Database, stmt: string): void {

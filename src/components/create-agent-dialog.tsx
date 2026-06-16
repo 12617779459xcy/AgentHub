@@ -611,6 +611,8 @@ export function CreateAgentDialog({
                                 ? 'DEEPSEEK_API_KEY'
                                 : provider === 'volcano-ark'
                                   ? 'ARK_API_KEY'
+                                  : provider === 'zhipu'
+                                    ? 'ZHIPU_API_KEY'
                                   : provider === 'openai'
                                     ? 'OPENAI_API_KEY'
                                     : provider === 'anthropic'

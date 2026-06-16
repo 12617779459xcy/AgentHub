@@ -6,6 +6,7 @@ import type { ModelProvider } from '@/shared/types'
 
 const DEFAULT_DEEPSEEK_BASE_URL = 'https://api.deepseek.com/v1'
 const DEFAULT_VOLCANO_ARK_BASE_URL = 'https://ark.cn-beijing.volces.com/api/v3'
+const DEFAULT_ZHIPU_BASE_URL = 'https://open.bigmodel.cn/api/paas/v4'
 
 export interface CustomProviderClientConfig {
   apiKey: string
@@ -31,6 +32,14 @@ export function resolveCustomProviderClientConfig(
     return {
       apiKey,
       baseURL: DEFAULT_VOLCANO_ARK_BASE_URL,
+    }
+  }
+  if (provider === 'zhipu') {
+    const apiKey = overrideKey?.trim() || process.env.ZHIPU_API_KEY
+    if (!apiKey) throw new Error('ZHIPU_API_KEY not set and agent has no apiKey')
+    return {
+      apiKey,
+      baseURL: DEFAULT_ZHIPU_BASE_URL,
     }
   }
   if (provider === 'openai') {

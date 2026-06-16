@@ -15,7 +15,7 @@ const PatchBody = z
     systemPrompt: z.string().min(1).optional(),
     adapterName: z.enum(['custom', 'claude-code', 'codex']).optional(),
     modelProvider: z
-      .enum(['anthropic', 'openai', 'deepseek', 'volcano-ark', 'openai-compatible'])
+      .enum(['anthropic', 'openai', 'deepseek', 'volcano-ark', 'zhipu', 'openai-compatible'])
       .optional(),
     modelId: z.union([z.string().min(1), z.null()]).optional(),
     toolNames: z.array(z.string()).optional(),

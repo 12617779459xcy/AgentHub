@@ -35,9 +35,26 @@ safeRun(
     openai_api_key TEXT,
     deepseek_api_key TEXT,
     ark_api_key TEXT,
+    zhipu_api_key TEXT,
     updated_at INTEGER NOT NULL
   )`,
   'created app_settings',
 )
+
+// 已有库的升级路径：补 zhipu 列（新建表已含此列，故 duplicate column 可忽略）
+function safeAlter(stmt: string, label: string) {
+  try {
+    db.run(sql.raw(stmt))
+    console.log(`✓ ${label}`)
+  } catch (err) {
+    if (err instanceof Error && /duplicate column|already exists/i.test(err.message)) {
+      console.log(`= ${label}, skip`)
+    } else {
+      throw err
+    }
+  }
+}
+
+safeAlter(`ALTER TABLE app_settings ADD COLUMN zhipu_api_key TEXT`, 'added zhipu_api_key')
 
 console.log('done')

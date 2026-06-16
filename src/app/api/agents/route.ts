@@ -17,7 +17,7 @@ const CreateBody = z
     systemPrompt: z.string().min(1),
     adapterName: z.enum(['custom', 'claude-code', 'codex']).default('custom'),
     modelProvider: z
-      .enum(['anthropic', 'openai', 'deepseek', 'volcano-ark', 'openai-compatible'])
+      .enum(['anthropic', 'openai', 'deepseek', 'volcano-ark', 'zhipu', 'openai-compatible'])
       .optional(),
     modelId: z.string().min(1).optional(),
     toolNames: z.array(z.string()).default([]),

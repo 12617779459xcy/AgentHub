@@ -257,6 +257,7 @@ export const appSettings = sqliteTable('app_settings', {
   openaiApiKey: text('openai_api_key'),
   deepseekApiKey: text('deepseek_api_key'),
   arkApiKey: text('ark_api_key'),
+  zhipuApiKey: text('zhipu_api_key'),
   companionMode: text('companion_mode', { enum: ['off', 'lan', 'tailnet'] }).notNull().default('off'),
   mobileDeviceToken: text('mobile_device_token'),
   deploymentPublishEnabled: integer('deployment_publish_enabled', { mode: 'boolean' })

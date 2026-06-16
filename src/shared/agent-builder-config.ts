@@ -11,6 +11,7 @@ export const AGENT_BUILDER_PROVIDER_DEFAULTS: Record<
   anthropic: { label: 'Anthropic', defaultModel: 'claude-opus-4-7' },
   openai: { label: 'OpenAI', defaultModel: 'gpt-4o' },
   'volcano-ark': { label: '火山方舟 (豆包)', defaultModel: 'doubao-seed-2-0-lite-260428' },
+  zhipu: { label: '智谱 GLM', defaultModel: 'glm-5' },
   'openai-compatible': { label: 'OpenAI-compatible', defaultModel: '' },
 }
 

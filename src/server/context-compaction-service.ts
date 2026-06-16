@@ -27,6 +27,7 @@ const SUMMARY_MAX_TOKENS = 1600
 
 const DEFAULT_DEEPSEEK_BASE_URL = 'https://api.deepseek.com/v1'
 const DEFAULT_VOLCANO_ARK_BASE_URL = 'https://ark.cn-beijing.volces.com/api/v3'
+const DEFAULT_ZHIPU_BASE_URL = 'https://open.bigmodel.cn/api/paas/v4'
 const DEFAULT_CLAUDE_MODEL = 'claude-sonnet-4-5'
 
 export interface CompactConversationResult {
@@ -402,7 +403,9 @@ function buildOpenAICompatibleChoice(
       ? DEFAULT_DEEPSEEK_BASE_URL
       : provider === 'volcano-ark'
         ? DEFAULT_VOLCANO_ARK_BASE_URL
-        : undefined)
+        : provider === 'zhipu'
+          ? DEFAULT_ZHIPU_BASE_URL
+          : undefined)
   const client = new OpenAI({ apiKey, baseURL, maxRetries: 2 })
   return {
     provider,

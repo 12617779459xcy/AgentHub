@@ -48,6 +48,7 @@ interface SettingsForm {
   openaiApiKey: string
   deepseekApiKey: string
   arkApiKey: string
+  zhipuApiKey: string
   companionMode: 'off' | 'lan' | 'tailnet'
   mobileDeviceToken: string
   deploymentPublishEnabled: boolean
@@ -84,6 +85,7 @@ export function SettingsDialog({
     openaiApiKey: '',
     deepseekApiKey: '',
     arkApiKey: '',
+    zhipuApiKey: '',
     companionMode: 'off',
     mobileDeviceToken: '',
     deploymentPublishEnabled: false,
@@ -96,6 +98,7 @@ export function SettingsDialog({
     openaiApiKey: false,
     deepseekApiKey: false,
     arkApiKey: false,
+    zhipuApiKey: false,
     companionMode: true,
     mobileDeviceToken: false,
     deploymentPublishEnabled: true,
@@ -161,6 +164,7 @@ export function SettingsDialog({
         openaiApiKey: form.openaiApiKey.trim() || null,
         deepseekApiKey: form.deepseekApiKey.trim() || null,
         arkApiKey: form.arkApiKey.trim() || null,
+        zhipuApiKey: form.zhipuApiKey.trim() || null,
         companionMode: form.companionMode,
         mobileDeviceToken: form.mobileDeviceToken.trim() || null,
         deploymentPublishEnabled: form.deploymentPublishEnabled,
@@ -330,6 +334,14 @@ export function SettingsDialog({
                   reveal={reveal.arkApiKey}
                   onChange={(v) => setForm((f) => ({ ...f, arkApiKey: v }))}
                   onToggleReveal={() => setReveal((r) => ({ ...r, arkApiKey: !r.arkApiKey }))}
+                />
+                <KeyField
+                  label="智谱 GLM API Key"
+                  hint="用于 custom zhipu provider（GLM 系列模型）。"
+                  value={form.zhipuApiKey}
+                  reveal={reveal.zhipuApiKey}
+                  onChange={(v) => setForm((f) => ({ ...f, zhipuApiKey: v }))}
+                  onToggleReveal={() => setReveal((r) => ({ ...r, zhipuApiKey: !r.zhipuApiKey }))}
                 />
               </TabsContent>
 
@@ -683,6 +695,7 @@ function rowToForm(row: AppSettingsRow): SettingsForm {
     openaiApiKey: row.openaiApiKey ?? '',
     deepseekApiKey: row.deepseekApiKey ?? '',
     arkApiKey: row.arkApiKey ?? '',
+    zhipuApiKey: row.zhipuApiKey ?? '',
     companionMode: row.companionMode,
     mobileDeviceToken: row.mobileDeviceToken ?? '',
     deploymentPublishEnabled: row.deploymentPublishEnabled,

@@ -8,7 +8,7 @@ import {
 } from '@/shared/agent-builder-config'
 
 const ToolNameSchema = z.enum(AVAILABLE_AGENT_TOOLS)
-const ProviderSchema = z.enum(['anthropic', 'openai', 'deepseek', 'volcano-ark', 'openai-compatible'])
+const ProviderSchema = z.enum(['anthropic', 'openai', 'deepseek', 'volcano-ark', 'zhipu', 'openai-compatible'])
 const AdapterSchema = z.enum(['custom', 'claude-code', 'codex'])
 
 export const AgentDraftRequestSchema = z.object({

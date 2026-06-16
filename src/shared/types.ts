@@ -168,6 +168,7 @@ export type ModelProvider =
   | 'openai'
   | 'deepseek'
   | 'volcano-ark'
+  | 'zhipu'
   | 'openai-compatible'
 
 // ─── 调度 plan ────────────────────────────────────────────

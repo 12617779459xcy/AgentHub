@@ -26,6 +26,7 @@ const EMPTY: AppSettingsRow = {
   openaiApiKey: null,
   deepseekApiKey: null,
   arkApiKey: null,
+  zhipuApiKey: null,
   companionMode: 'off',
   mobileDeviceToken: null,
   deploymentPublishEnabled: false,
@@ -47,6 +48,7 @@ export interface AppSettingsPatch {
   openaiApiKey?: string | null
   deepseekApiKey?: string | null
   arkApiKey?: string | null
+  zhipuApiKey?: string | null
   companionMode?: CompanionMode
   mobileDeviceToken?: string | null
   deploymentPublishEnabled?: boolean
@@ -82,6 +84,7 @@ export async function updateAppSettings(patch: AppSettingsPatch): Promise<AppSet
         openaiApiKey: next.openaiApiKey,
         deepseekApiKey: next.deepseekApiKey,
         arkApiKey: next.arkApiKey,
+        zhipuApiKey: next.zhipuApiKey,
         companionMode: next.companionMode,
         mobileDeviceToken: next.mobileDeviceToken,
         deploymentPublishEnabled: next.deploymentPublishEnabled,
@@ -131,7 +134,7 @@ function normalize(v: string | boolean | null | undefined): string | boolean | n
  * 顺序：app_settings → env var → null。
  */
 export async function getEffectiveApiKey(
-  provider: 'anthropic' | 'openai' | 'deepseek' | 'ark',
+  provider: 'anthropic' | 'openai' | 'deepseek' | 'ark' | 'zhipu',
 ): Promise<string | null> {
   const settings = await getAppSettings()
   switch (provider) {
@@ -143,6 +146,8 @@ export async function getEffectiveApiKey(
       return settings.deepseekApiKey ?? process.env.DEEPSEEK_API_KEY ?? null
     case 'ark':
       return settings.arkApiKey ?? process.env.ARK_API_KEY ?? null
+    case 'zhipu':
+      return settings.zhipuApiKey ?? process.env.ZHIPU_API_KEY ?? null
   }
 }
 

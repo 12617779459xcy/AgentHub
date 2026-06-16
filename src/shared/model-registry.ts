@@ -19,6 +19,7 @@ const PROVIDER_FALLBACK_CONTEXT: Record<ModelProvider, number> = {
   openai: 128_000,
   deepseek: 64_000,
   'volcano-ark': 32_000,
+  zhipu: 128_000,
   'openai-compatible': 128_000,
 }
 
@@ -56,6 +57,12 @@ const KNOWN_MODELS: Record<string, { context: number; outputReserve?: number }> 
   'doubao-seed-2-0-lite-260428': { context: 32_000 },
   'doubao-1-5-pro-256k': { context: 256_000 },
   'doubao-pro-128k': { context: 128_000 },
+
+  // 智谱 GLM
+  'glm-5': { context: 200_000, outputReserve: 16_384 },
+  'glm-4.6': { context: 200_000 },
+  'glm-4.5': { context: 128_000 },
+  'glm-4-flash': { context: 128_000 },
 }
 
 export interface ModelLimits {

@@ -163,6 +163,7 @@ function providerName(provider: string | null): string | null {
   if (!provider) return null
   if (provider === 'volcano-ark') return '火山方舟'
   if (provider === 'deepseek') return 'DeepSeek'
+  if (provider === 'zhipu') return '智谱 GLM'
   if (provider === 'anthropic') return 'Anthropic'
   if (provider === 'openai') return 'OpenAI'
   if (provider === 'openai-compatible') return 'OpenAI-compatible'
