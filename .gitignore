@@ -62,3 +62,6 @@ next-env.d.ts
 # IDE
 .vscode/
 .idea/
+
+# Personal docs (not part of the project)
+/docs/简历与面试准备.md
